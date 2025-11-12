@@ -76,31 +76,3 @@ public class Question {
         this.options = options;
     }
 }
-
-// package com.example.onlinequiz.entity;
-
-// import jakarta.persistence.*;
-// import lombok.Data;
-
-// import java.util.*;
-
-// @Entity
-// @Data
-// public class Question {
-// @Id
-// @GeneratedValue(strategy = GenerationType.IDENTITY)
-// private Long id;
-
-// private String text;
-// private boolean multipleCorrect;
-
-// @ManyToOne
-// @JoinColumn(name = "quiz_id")
-// private Quiz quiz;
-
-// @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval =
-// true)
-// private List<Option> options = new ArrayList<>();
-
-// // getters and setters
-// }

@@ -1,32 +1,3 @@
-<!-- 
- <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>Quizzes</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="p-6 bg-gray-50">
-  <h1 class="text-2xl font-bold mb-4">All Quizzes</h1>
-  <a href="/admin/quizzes/new" class="bg-green-600 text-white px-4 py-2 rounded">Add Quiz</a>
-  <table class="mt-4 w-full bg-white border">
-    <tr class="bg-gray-200">
-      <th>ID</th><th>Title</th><th>Description</th><th>Actions</th>
-    </tr>
-    <tr th:each="q : ${quizzes}">
-      <td th:text="${q.id}"></td>
-      <td th:text="${q.title}"></td>
-      <td th:text="${q.description}"></td>
-      <td>
-        <a th:href="@{|/admin/quizzes/${q.id}/edit|}" class="text-blue-600">Edit</a> |
-        <a th:href="@{|/admin/quizzes/${q.id}/delete|}" class="text-red-600">Delete</a>|
-        <a th:href="@{|/admin/quizzes/${q.id}/questions|}" class="text-green-600">Manage Questions</a>
-
-      </td>
-    </tr>
-  </table>
-</body>
-</html>  -->
 
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">

@@ -31,30 +31,3 @@ public class QuestionService {
         questionRepository.deleteById(id);
     }
 }
-
-// package com.example.onlinequiz.service;
-
-// import org.springframework.stereotype.Service;
-// import org.springframework.beans.factory.annotation.Autowired;
-// import com.example.onlinequiz.entity.*;
-// import com.example.onlinequiz.repository.*;
-
-// import java.util.*;
-
-// @Service
-// public class QuestionService {
-// @Autowired
-// private QuestionRepository questionRepository;
-
-// public Question save(Question question) {
-// return questionRepository.save(question);
-// }
-
-// public void delete(Long id) {
-// questionRepository.deleteById(id);
-// }
-
-// public List<Question> findAll() {
-// return questionRepository.findAll();
-// }
-// }

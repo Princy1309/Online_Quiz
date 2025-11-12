@@ -1,28 +1,3 @@
-<!-- <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>Add/Edit Quiz</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="p-6 bg-gray-50">
-  <h2 class="text-xl font-bold mb-4">Add or Edit Quiz</h2>
-
-  <form th:action="@{/admin/quizzes}" th:object="${quiz}" method="post" class="bg-white p-4 rounded shadow">
-    <input type="hidden" th:field="*{id}" />
-    <label>Title:</label>
-    <input type="text" th:field="*{title}" class="border p-2 w-full mb-2"/>
-
-    <label>Description:</label>
-    <textarea th:field="*{description}" class="border p-2 w-full mb-2"></textarea>
-
-    <label>Time Limit (seconds):</label>
-    <input type="number" th:field="*{timeLimitSeconds}" class="border p-2 w-full mb-4"/>
-
-    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
-  </form>
-</body>
-</html> -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>

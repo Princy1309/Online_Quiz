@@ -19,9 +19,6 @@ public class QuizService {
     public Optional<Quiz> findById(Long id) {
         return quizRepository.findById(id);
     }
-    // public Quiz findById(Long id) {
-    // return quizRepository.findById(id).orElse(null);
-    // }
 
     public Quiz save(Quiz quiz) {
         return quizRepository.save(quiz);
