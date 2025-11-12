@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${quiz.title}">Take Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-green-700 text-white px-6 py-4 flex justify-between">
+    <span class="font-bold" th:text="${quiz.title}">Quiz</span>
+    <div>
+      <span>Time left: <span id="timerDisplay">--:--</span></span>
+      <a href="/logout" class="px-3">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container mx-auto p-6">
+    <div class="bg-white p-6 rounded shadow max-w-4xl mx-auto">
+      <h2 class="text-xl font-semibold mb-4" th:text="${quiz.description}">Description</h2>
+
+      <form th:action="@{|/quizzes/${quiz.id}/submit|}" method="post" id="quizForm" onsubmit="return validateAnswers()">
+        <input type="hidden" name="attemptId" th:value="${attempt.id}" />
+
+        <div th:each="q, idx : ${quiz.questions}" th:attr="data-question-id=${q.id}" class="mb-6 question-block">
+          <div class="font-semibold" th:text="${idx.index + 1} + '. ' + ${q.text}">Question text</div>
+
+          <div class="mt-2 space-y-2" th:if="${q.multipleCorrect}">
+            <div th:each="opt : ${q.options}">
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" th:name="${'q_' + q.id}" th:value="${opt.id}" />
+                <span th:text="${opt.text}">Option</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-2 space-y-2" th:if="${!q.multipleCorrect}">
+            <div th:each="opt : ${q.options}">
+              <label class="flex items-center space-x-2">
+                <input type="radio" th:name="${'q_' + q.id}" th:value="${opt.id}" />
+                <span th:text="${opt.text}">Option</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <a th:href="@{/quizzes}" class="bg-gray-300 px-4 py-2 rounded">Cancel</a>
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inline Thymeleaf JS for timer with safe default so IDE doesn't complain -->
+  <script th:inline="javascript">
+  /*<![CDATA[*/
+    var seconds = /*[[${quiz.timeLimitSeconds != null ? quiz.timeLimitSeconds : 0}]]*/ 0;
+    if (seconds > 0) {
+      startTimer(seconds, document.getElementById('timerDisplay'), document.getElementById('quizForm'));
+    } else {
+      document.getElementById('timerDisplay').textContent = 'No limit';
+    }
+
+    function validateAnswers() {
+      var blocks = document.querySelectorAll('.question-block');
+      for (var i = 0; i < blocks.length; i++) {
+        var qid = blocks[i].getAttribute('data-question-id');
+        var inputs = document.getElementsByName('q_' + qid);
+        var answered = false;
+        for (var j = 0; j < inputs.length; j++) {
+          if (inputs[j].checked) { answered = true; break; }
+        }
+        if (!answered) {
+          alert('Please answer all questions before submitting.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function startTimer(totalSeconds, displayEl, formEl) {
+      var remaining = totalSeconds;
+      function fmt(s) {
+        var m = Math.floor(s/60), sec = s%60;
+        return (m<10? '0'+m : m) + ':' + (sec<10? '0'+sec : sec);
+      }
+      displayEl.textContent = fmt(remaining);
+      var it = setInterval(function(){
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(it);
+          displayEl.textContent = '00:00';
+          // Auto-submit when time runs out
+          alert('Time is up! Your answers will be submitted.');
+          formEl.submit();
+          return;
+        }
+        displayEl.textContent = fmt(remaining);
+      }, 1000);
+    }
+  /*]]>*/
+  </script>
+</body>
+</html>

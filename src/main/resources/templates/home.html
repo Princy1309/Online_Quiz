@@ -1,0 +1,50 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Online Quiz - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-10 text-center">
+  <h1 class="text-3xl font-bold mb-4">Online Quiz Application</h1>
+  <p class="mb-6 text-gray-600">Register as a participant or login to start.</p>
+
+  <div class="space-x-4">
+    <a href="/login" class="bg-blue-600 text-white px-6 py-2 rounded">Login</a>
+    <a href="/register" class="bg-green-600 text-white px-6 py-2 rounded">Register</a>
+  </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Online Quiz - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">Online Quiz</h1>
+      <nav class="space-x-3">
+        <a href="/" class="text-slate-700 hover:text-slate-900">Home</a>
+        <a th:href="@{/login}" class="text-slate-700 hover:text-slate-900">Login</a>
+        <a th:href="@{/register}" class="text-slate-700 hover:text-slate-900">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid gap-8 md:grid-cols-2 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Build knowledge. Take quizzes. Level up.</h2>
+        <p class="text-slate-600 mb-6">Register as a participant or login to manage and attempt quizzes.</p>
+        <div class="flex gap-3">
+          <a th:href="@{/register}" class="inline-block bg-green-600 text-white px-5 py-3 rounded-lg shadow hover:bg-green-700">Register</a>
+          <a th:href="@{/login}" class="inline-block border border-slate-200 px-5 py-3 rounded-lg hover:bg-slate-50">Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

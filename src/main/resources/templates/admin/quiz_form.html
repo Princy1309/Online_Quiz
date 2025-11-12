@@ -1,0 +1,58 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Add/Edit Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-50">
+  <h2 class="text-xl font-bold mb-4">Add or Edit Quiz</h2>
+
+  <form th:action="@{/admin/quizzes}" th:object="${quiz}" method="post" class="bg-white p-4 rounded shadow">
+    <input type="hidden" th:field="*{id}" />
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" class="border p-2 w-full mb-2"/>
+
+    <label>Description:</label>
+    <textarea th:field="*{description}" class="border p-2 w-full mb-2"></textarea>
+
+    <label>Time Limit (seconds):</label>
+    <input type="number" th:field="*{timeLimitSeconds}" class="border p-2 w-full mb-4"/>
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+  </form>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${quiz.id == null ? 'Add Quiz' : 'Edit Quiz'}">Quiz Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 p-6">
+  <div class="container mx-auto max-w-2xl">
+    <div class="bg-white rounded-xl shadow p-6">
+      <h2 class="text-xl font-semibold mb-4" th:text="${quiz.id == null ? 'Add Quiz' : 'Edit Quiz'}">Add/Edit</h2>
+      <form th:action="@{/admin/quizzes}" th:object="${quiz}" method="post" class="space-y-4">
+        <input type="hidden" th:field="*{id}" />
+        <div>
+          <label class="block text-sm text-slate-600">Title</label>
+          <input th:field="*{title}" class="mt-1 block w-full rounded-md border px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-600">Description</label>
+          <textarea th:field="*{description}" rows="4" class="mt-1 block w-full rounded-md border px-3 py-2"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-600">Time limit (seconds)</label>
+          <input th:field="*{timeLimitSeconds}" type="number" class="mt-1 block w-40 rounded-md border px-3 py-2" />
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

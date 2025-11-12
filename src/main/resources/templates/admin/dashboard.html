@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+  <nav class="bg-blue-700 text-white px-6 py-4 flex justify-between">
+    <span class="font-bold text-lg">Admin Dashboard</span>
+    <div>
+      <a href="/" class="px-3">Home</a>
+      <a href="/" class="px-3">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-4 py-8">
+    <h2 class="text-2xl font-semibold mb-4">Welcome, Admin!</h2>
+
+    <div class="grid grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">Manage Quizzes</h3>
+        <p class="text-gray-600 mb-4">Create, edit, or delete quizzes.</p>
+        <a href="/admin/quizzes" class="bg-blue-600 text-white px-4 py-2 rounded">Go</a>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">View Participants</h3>
+        <p class="text-gray-600 mb-4">See all registered participants.</p>
+        <a th:href="@{/admin/participants}" class="bg-blue-600 text-white px-4 py-2 rounded">Go</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
